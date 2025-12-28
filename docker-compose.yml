@@ -1,0 +1,20 @@
+version: '3'
+services:
+  cassandra:
+    image: cassandra:latest
+    container_name: cassandra-traffic
+    ports:
+      - "9042:9042"
+    environment:
+      - CASSANDRA_DC=datacenter1
+      - CASSANDRA_ENDPOINT_SNITCH=GossipingPropertyFileSnitch
+
+  grafana:
+    image: grafana/grafana
+    container_name: grafana-traffic
+    ports:
+      - "3000:3000"
+    links:
+      - cassandra
+    depends_on:
+      - cassandra
